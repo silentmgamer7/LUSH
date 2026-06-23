@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start an Auction — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/inner-pages.css">
+<link rel="stylesheet" href="/css/forms.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Sell something</span>
+        <h1>Start an Auction</h1>
+        <p class="page-hero-sub">Set a starting bid and a duration — the community drives the rest.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container narrow">
+        <form id="createAuctionForm" class="card form-card">
+            <div class="field">
+                <label for="title">Item title</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Vintage mechanical keyboard" required maxlength="80">
+            </div>
+            <div class="field">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Describe the item's condition, history, anything a bidder should know." required maxlength="2000"></textarea>
+            </div>
+            <div class="field">
+                <label for="photoInput">Photo <span class="required-mark">*required</span></label>
+                <p class="field-hint">Add at least one clear photo so bidders can see exactly what they're bidding on.</p>
+                <input type="file" id="photoInput" name="photo" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                <div class="upload-preview" id="photoPreview"></div>
+            </div>
+            <div class="field">
+                <label for="videoInput">Video (optional)</label>
+                <p class="field-hint">A short walkaround or demo video builds trust with bidders. MP4, WEBM, MOV, or OGG — up to 60MB.</p>
+                <input type="file" id="videoInput" name="video" accept="video/mp4,video/webm,video/quicktime,video/ogg">
+                <div class="upload-preview" id="videoPreview"></div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="starting_bid">Starting bid (coins)</label>
+                    <input type="number" id="starting_bid" name="starting_bid" min="500" placeholder="500" required>
+                    <p class="field-hint">Minimum starting bid is 500 coins.</p>
+                </div>
+                <div class="field">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="general">General</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="collectibles">Collectibles</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="art">Art</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label for="duration_minutes">Auction duration</label>
+                <select id="duration_minutes" name="duration_minutes" required>
+                    <option value="10">10 minutes (demo)</option>
+                    <option value="60">1 hour</option>
+                    <option value="360">6 hours</option>
+                    <option value="1440" selected>1 day</option>
+                    <option value="4320">3 days</option>
+                    <option value="10080">7 days</option>
+                </select>
+            </div>
+            <div id="formError" class="form-error" style="display:none;"></div>
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;padding:14px;">Launch Auction</button>
+            <p class="form-note">A 3% platform fee is taken from the final winning bid when the auction ends.</p>
+        </form>
+    </div>
+</section>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/auction-create.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+<!-- ============================================================
+     STANDALONE AUTH PAGE
+     Deliberately has NO navbar / panel links — just the logo,
+     the form, and a link to switch to login. Keeps signup
+     focused and free of admin/staff/manager panel buttons.
+     ============================================================ -->
+<div class="auth-page">
+    <div class="auth-glow"></div>
+    <div class="auth-card card">
+        <a href="/" class="logo auth-logo"><span class="flame">🔥</span><span class="word-blaze">BLAZE</span><span class="word-auction">AUCTION</span></a>
+        <h1 class="auth-title">Create your account</h1>
+        <p class="auth-sub">New accounts start with 0 coins. Top up anytime from the Coins page.</p>
+
+        <form id="signupForm" class="auth-form">
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="blaze_bidder" minlength="3" maxlength="20" required autocomplete="username">
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="At least 6 characters" minlength="6" required autocomplete="new-password">
+            </div>
+            <div class="field">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" minlength="6" required autocomplete="new-password">
+            </div>
+            <div id="formError" class="form-error" style="display:none;"></div>
+            <button type="submit" class="btn btn-primary auth-submit" id="submitBtn">Create Account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+        <p class="auth-switch" style="margin-top:8px;"><a href="/forgot-password" style="color:var(--text-muted);font-size:0.82rem;">Forgot your password?</a></p>
+    </div>
+</div>
+
+<script src="/js/auth.js"></script>
+</body>
+</html>

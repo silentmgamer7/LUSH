@@ -1,0 +1,93 @@
+/* ============================================================
+   FILE: public/css/cards.css
+   PURPOSE: Reusable card components for auction items and shop
+            items. Used on home, auctions, shop, and detail pages
+            so a single visual style is consistent everywhere.
+   ============================================================ */
+
+.auction-card, .shop-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-med);
+    display: flex;
+    flex-direction: column;
+}
+.auction-card:hover, .shop-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent-blaze);
+    box-shadow: var(--shadow-card), var(--shadow-glow-orange);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--bg-panel-raised);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    overflow: hidden;
+    position: relative;
+}
+.card-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.video-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    backdrop-filter: blur(4px);
+}
+
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card-title { font-size: 1.05rem; font-weight: 700; font-family: var(--font-body); }
+.card-seller { font-size: 0.78rem; color: var(--text-muted); }
+.card-desc { font-size: 0.85rem; color: var(--text-secondary); flex: 1; }
+
+.card-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+.card-price { font-family: var(--font-mono); font-weight: 700; color: var(--accent-gold); font-size: 1.1rem; }
+.card-price-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.card-timer {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-blaze);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.card-timer.ending-soon { color: var(--accent-red); animation: timer-pulse 1s ease-in-out infinite; }
+@keyframes timer-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+.filter-chip {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--bg-panel-raised);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+.filter-chip.active { background: var(--gradient-ember); color: #fff; border-color: transparent; }
+.filter-chip:hover:not(.active) { border-color: var(--accent-gold); color: var(--text-primary); }

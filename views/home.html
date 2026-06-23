@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUSH — Bid. Win. Play.</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<!-- ============================================================
+     WELCOME / GREETING SECTION
+     Greets the user by name if logged in, otherwise invites
+     them to sign up. Updated live by home.js after /api/me loads.
+     ============================================================ -->
+<section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+        <span class="eyebrow">🔥 Live marketplace &amp; coin games</span>
+        <h1 id="welcomeHeading">Welcome to LUSH</h1>
+        <p class="hero-sub" id="welcomeSub">Bid on rare items, sell your own, and test your luck in our coin games — all in one place.</p>
+        <div class="hero-actions" id="heroActions">
+            <!-- filled by home.js depending on login state -->
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><span class="stat-num" id="statAuctions">—</span><span class="stat-label">Live Auctions</span></div>
+            <div class="stat"><span class="stat-num" id="statShop">—</span><span class="stat-label">Shop Listings</span></div>
+            <div class="stat"><span class="stat-num">5%</span><span class="stat-label">Game Win Odds</span></div>
+            <div class="stat"><span class="stat-num">3%</span><span class="stat-label">Platform Fee</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     FEATURED LIVE AUCTIONS
+     ============================================================ -->
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Ending soon</span>
+            <h2>Live Auctions</h2>
+        </div>
+        <div class="grid-auctions" id="featuredAuctions">
+            <div class="empty-state">Loading auctions...</div>
+        </div>
+        <div style="text-align:center;margin-top:32px;">
+            <a href="/auctions" class="btn btn-secondary">View All Auctions →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     GAMES TEASER
+     ============================================================ -->
+<section class="section games-teaser">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Try your luck</span>
+            <h2>Coin Games</h2>
+            <p style="color:var(--text-secondary);max-width:560px;">Quick, animated, and all on the house odds — every round openly pays 19x on a 5% chance to win.</p>
+        </div>
+        <div class="games-grid">
+            <a href="/games" class="game-tile">
+                <div class="game-icon">🎯</div>
+                <h3>Prediction</h3>
+                <p>Call high or low and watch the number land.</p>
+            </a>
+            <a href="/games" class="game-tile">
+                <div class="game-icon">🪙</div>
+                <h3>Coinflip</h3>
+                <p>Heads or tails. Simple, fast, animated.</p>
+            </a>
+            <a href="/games" class="game-tile">
+                <div class="game-icon">🎲</div>
+                <h3>Dice Roll</h3>
+                <p>Roll a natural 20 to take the pot.</p>
+            </a>
+            <a href="/games" class="game-tile">
+                <div class="game-icon">📈</div>
+                <h3>Crash</h3>
+                <p>Set your cashout target before the multiplier crashes.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS
+     ============================================================ -->
+<section class="section how-it-works">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Getting started</span>
+            <h2>How LUSH works</h2>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>Create your account</h3>
+                <p>Sign up free. New accounts start at 0 coins.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>Top up coins</h3>
+                <p>Buy coins through our secure Discord-verified process.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>Bid, buy, or play</h3>
+                <p>Join live auctions, shop fixed-price items, or try the games.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <h3>Cash out anytime</h3>
+                <p>Sell coins back whenever you like, same simple ticket process.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<style>
+.notfound-wrap {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+.notfound-code {
+    font-family: var(--font-display);
+    font-size: 7rem;
+    color: var(--accent-blaze);
+    line-height: 1;
+}
+.notfound-wrap p { color: var(--text-secondary); margin: 12px 0 28px; }
+</style>
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<div class="notfound-wrap">
+    <div class="notfound-code">404</div>
+    <h2>This page burned out</h2>
+    <p>The page you're looking for doesn't exist or may have been moved.</p>
+    <a href="/" class="btn btn-primary">Back to Home</a>
+</div>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+</body>
+</html>

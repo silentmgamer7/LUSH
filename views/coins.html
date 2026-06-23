@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  (function() {
+    try { var s=localStorage.getItem('lush_theme'); if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s); } catch(e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coins — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/inner-pages.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Your wallet</span>
+        <h1>LUSH Coins</h1>
+        <p class="page-hero-sub">The currency you use to bid, buy, sell, and play across LUSH.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container narrow">
+        <!-- Balance Card with dollar icon -->
+        <div class="card coins-balance-card">
+            <div style="font-size:3rem;margin-bottom:12px;">💵</div>
+            <div class="coins-balance-num" id="balanceNum">0</div>
+            <div class="coins-balance-label">LUSH Coins</div>
+        </div>
+
+        <div class="coins-actions">
+            <div class="card coin-action-card">
+                <div class="coin-action-icon">💵</div>
+                <h3>Buy Coins</h3>
+                <p>Top up your balance to bid, buy, and play. A <strong>3% processing fee</strong> applies to all purchases.</p>
+                <div class="field">
+                    <label for="buyAmountInput">Amount of coins to buy</label>
+                    <input type="number" id="buyAmountInput" min="100" step="100" placeholder="e.g. 1000" value="1000">
+                </div>
+                <button class="btn btn-primary" id="buyCoinBtn" style="width:100%;">Show Payment Details</button>
+            </div>
+            <div class="card coin-action-card">
+                <div class="coin-action-icon">💸</div>
+                <h3>Sell Coins</h3>
+                <p>Cash your coin balance back out through our Discord support team.</p>
+                <button class="btn btn-secondary" id="sellCoinBtn" style="width:100%;margin-top:auto;">Sell Coin</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BUY COIN MODAL — styled as a payment receipt/bill -->
+<div class="qr-modal-overlay" id="buyModalOverlay">
+    <div class="qr-modal card">
+        <div style="text-align:center;margin-bottom:16px;">
+            <div style="font-size:2rem;">💵</div>
+            <h3 style="margin-top:8px;">Payment Details</h3>
+        </div>
+
+        <!-- Payment bill/receipt layout -->
+        <div class="payment-bill">
+            <div class="bill-row"><span>Coins requested</span><span id="billCoins">1,000 coins</span></div>
+            <div class="bill-row"><span>Processing fee (3%)</span><span id="billFee" style="color:var(--accent-blaze);">30 coins</span></div>
+            <div class="bill-row bill-total"><span>Total to pay</span><span id="billTotal" style="color:var(--accent-gold);">1,030 coins</span></div>
+        </div>
+
+        <!-- QR code placeholder -->
+        <div class="qr-box" id="qrBox">
+            <!-- Replace this SVG with your actual payment QR image: <img src="/img/payment-qr.png"> -->
+            <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="120" fill="#fff"/>
+                <!-- QR corner squares -->
+                <rect x="8" y="8" width="28" height="28" fill="none" stroke="#000" stroke-width="4"/>
+                <rect x="16" y="16" width="12" height="12" fill="#000"/>
+                <rect x="84" y="8" width="28" height="28" fill="none" stroke="#000" stroke-width="4"/>
+                <rect x="92" y="16" width="12" height="12" fill="#000"/>
+                <rect x="8" y="84" width="28" height="28" fill="none" stroke="#000" stroke-width="4"/>
+                <rect x="16" y="92" width="12" height="12" fill="#000"/>
+                <!-- QR body dots -->
+                <rect x="44" y="8" width="8" height="8" fill="#000"/><rect x="56" y="8" width="8" height="8" fill="#000"/>
+                <rect x="44" y="20" width="8" height="8" fill="#000"/><rect x="68" y="20" width="8" height="8" fill="#000"/>
+                <rect x="44" y="44" width="8" height="8" fill="#000"/><rect x="56" y="44" width="8" height="8" fill="#000"/>
+                <rect x="68" y="44" width="8" height="8" fill="#000"/><rect x="44" y="56" width="8" height="8" fill="#000"/>
+                <rect x="68" y="56" width="8" height="8" fill="#000"/><rect x="56" y="68" width="8" height="8" fill="#000"/>
+                <rect x="84" y="44" width="8" height="8" fill="#000"/><rect x="96" y="56" width="8" height="8" fill="#000"/>
+                <rect x="84" y="68" width="8" height="8" fill="#000"/><rect x="96" y="80" width="8" height="8" fill="#000"/>
+                <rect x="44" y="84" width="8" height="8" fill="#000"/><rect x="56" y="96" width="8" height="8" fill="#000"/>
+                <rect x="44" y="108" width="8" height="8" fill="#000"/><rect x="68" y="84" width="8" height="8" fill="#000"/>
+                <text x="60" y="64" text-anchor="middle" font-size="7" fill="#000" font-family="sans-serif">SCAN TO PAY</text>
+            </svg>
+        </div>
+
+        <div class="qr-message">
+            <strong>📸 Take a screenshot</strong> of this page, then create a ticket on our Discord and send it there. Our team will credit your coins within 24 hours.<br><br>
+            <em>THANK YOU for your patience!</em>
+        </div>
+
+        <a href="#" id="buyDiscordLink" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:6px;"><path d="M20.32 5.36A19.8 19.8 0 0 0 15.4 3.9c-.21.38-.46.9-.63 1.3a18.3 18.3 0 0 0-5.54 0c-.17-.41-.42-.92-.64-1.3a19.8 19.8 0 0 0-4.92 1.46C1.5 9.36.8 13.24 1.15 17.06a19.9 19.9 0 0 0 5.99 3.03c.48-.66.91-1.36 1.28-2.1-.7-.27-1.37-.59-2-.97.17-.12.33-.25.49-.38a14.2 14.2 0 0 0 10.18 0c.16.13.32.26.49.38-.63.38-1.3.7-2 .97.37.74.8 1.44 1.28 2.1a19.85 19.85 0 0 0 5.99-3.03c.42-4.43-.72-8.27-3.53-11.7zM8.68 14.6c-.86 0-1.56-.8-1.56-1.78s.69-1.79 1.56-1.79 1.58.81 1.56 1.79c0 .98-.69 1.78-1.56 1.78zm6.64 0c-.86 0-1.56-.8-1.56-1.78s.69-1.79 1.56-1.79 1.58.81 1.56 1.79c0 .98-.68 1.78-1.56 1.78z"/></svg>
+            Open Discord & Create Ticket
+        </a>
+        <button class="btn btn-ghost qr-modal-close" id="closeBuyModal" style="width:100%;margin-top:8px;">Close</button>
+    </div>
+</div>
+
+<!-- SELL COIN MODAL -->
+<div class="qr-modal-overlay" id="sellModalOverlay">
+    <div class="qr-modal card">
+        <div style="text-align:center;margin-bottom:16px;">
+            <div style="font-size:2rem;">💸</div>
+            <h3 style="margin-top:8px;">Sell Coins</h3>
+        </div>
+        <div class="qr-message">
+            Create a ticket on our Discord and wait patiently.<br><br>
+            <em>THANK YOU!</em>
+        </div>
+        <a href="#" id="sellDiscordLink" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Open Discord & Create Ticket</a>
+        <button class="btn btn-ghost qr-modal-close" id="closeSellModal" style="width:100%;margin-top:8px;">Close</button>
+    </div>
+</div>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/coins.js"></script>
+</body>
+</html>

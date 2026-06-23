@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/inner-pages.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Announcements</span>
+        <h1>News</h1>
+        <p class="page-hero-sub">Platform updates, auction highlights, and announcements from the LUSH team.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container narrow">
+        <div id="newsList" class="news-list">
+            <div class="empty-state">Loading news...</div>
+        </div>
+    </div>
+</section>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/news.js"></script>
+</body>
+</html>

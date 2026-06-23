@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager Panel — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/panel.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<div class="panel-shell">
+    <aside class="panel-sidebar">
+        <div class="panel-brand">📋 Manager Panel</div>
+        <nav class="panel-nav">
+            <button class="panel-nav-item active" data-section="auctions">🔨 Auctions</button>
+            <button class="panel-nav-item" data-section="shop">🛍️ Shop Listings</button>
+            <button class="panel-nav-item" data-section="reports">🚩 Staff Reports</button>
+        </nav>
+    </aside>
+
+    <main class="panel-main">
+        <!-- ---------------- AUCTIONS ---------------- -->
+        <section class="panel-section active" id="section-auctions">
+            <h1 class="panel-title">Manage Auctions</h1>
+            <p class="panel-sub">Cancel problem listings, force-settle stuck auctions, or recategorize them.</p>
+            <div class="table-wrap">
+                <table class="panel-table" id="auctionsTable">
+                    <thead><tr><th>Title</th><th>Seller</th><th>Current Bid</th><th>Category</th><th>Status</th><th>Ends</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ---------------- SHOP ---------------- -->
+        <section class="panel-section" id="section-shop">
+            <h1 class="panel-title">Manage Shop Listings</h1>
+            <div class="table-wrap">
+                <table class="panel-table" id="shopTable">
+                    <thead><tr><th>Title</th><th>Seller</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ---------------- REPORTS ---------------- -->
+        <section class="panel-section" id="section-reports">
+            <h1 class="panel-title">Staff Reports</h1>
+            <p class="panel-sub">Reports filed by staff members. Mark as reviewed once handled.</p>
+            <div class="table-wrap">
+                <table class="panel-table" id="reportsTable">
+                    <thead><tr><th>Staff Member</th><th>Subject</th><th>Details</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Category change modal -->
+<div class="qr-modal-overlay" id="categoryModal">
+    <div class="qr-modal">
+        <h3>Change Category</h3>
+        <div class="field">
+            <label for="categorySelect">New category</label>
+            <select id="categorySelect">
+                <option value="general">General</option>
+                <option value="electronics">Electronics</option>
+                <option value="collectibles">Collectibles</option>
+                <option value="gaming">Gaming</option>
+                <option value="art">Art</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <button class="btn btn-primary" id="confirmCategoryBtn" style="width:100%;">Save</button>
+        <button class="btn btn-ghost" id="closeCategoryModal" style="width:100%;margin-top:8px;">Cancel</button>
+    </div>
+</div>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/panel-common.js"></script>
+<script src="/js/manager-panel.js"></script>
+</body>
+</html>

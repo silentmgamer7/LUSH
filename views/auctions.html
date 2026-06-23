@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auctions — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/cards.css">
+<link rel="stylesheet" href="/css/inner-pages.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Live now</span>
+        <h1>Auctions</h1>
+        <p class="page-hero-sub">Bid with LUSH Coins. Highest bid when the clock hits zero wins the item.</p>
+        <div style="margin-top:20px;">
+            <a href="/auctions/create" class="btn btn-primary">+ Start an Auction</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="filter-bar" id="categoryFilters">
+            <button class="filter-chip active" data-cat="all">All</button>
+            <button class="filter-chip" data-cat="general">General</button>
+            <button class="filter-chip" data-cat="electronics">Electronics</button>
+            <button class="filter-chip" data-cat="collectibles">Collectibles</button>
+            <button class="filter-chip" data-cat="gaming">Gaming</button>
+            <button class="filter-chip" data-cat="art">Art</button>
+            <button class="filter-chip" data-cat="other">Other</button>
+        </div>
+        <div class="grid-auctions" id="auctionsList">
+            <div class="empty-state">Loading auctions...</div>
+        </div>
+    </div>
+</section>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/auction-helpers.js"></script>
+<script src="/js/auctions-list.js"></script>
+</body>
+</html>

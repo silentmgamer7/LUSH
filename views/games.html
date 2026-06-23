@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/inner-pages.css">
+<link rel="stylesheet" href="/css/games.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Casino floor</span>
+        <h1>Coin Games</h1>
+        <p class="page-hero-sub">Six games, fast rounds, real animation. Minimum bet is 10 coins. Play for fun — never bet coins you can't afford to lose.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="game-tabs" id="gameTabs">
+            <button class="game-tab active" data-game="predict">🎯 Prediction</button>
+            <button class="game-tab" data-game="coinflip">🪙 Coinflip</button>
+            <button class="game-tab" data-game="dice">🎲 Dice</button>
+            <button class="game-tab" data-game="slots">🎰 Slots</button>
+            <button class="game-tab" data-game="roulette">🔴 Roulette</button>
+            <button class="game-tab" data-game="crash">✈️ Plane Crash</button>
+        </div>
+
+        <!-- ================= PREDICTION GAME ================= -->
+        <div class="game-panel card active" id="panel-predict">
+            <div class="game-stage">
+                <div class="predict-wheel" id="predictWheel">
+                    <span id="predictResultNum">--</span>
+                </div>
+            </div>
+            <div class="game-controls">
+                <div class="field">
+                    <label>Your guess</label>
+                    <div class="choice-row">
+                        <button class="choice-btn active" data-guess="high">High (51-100)</button>
+                        <button class="choice-btn" data-guess="low">Low (1-50)</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="predictBet">Bet amount (min 10)</label>
+                    <input type="number" id="predictBet" min="10" placeholder="Enter coins to bet">
+                </div>
+                <button class="btn btn-primary play-btn" id="predictPlayBtn" style="width:100%;">Play 🔥</button>
+                <p class="game-result" id="predictResultMsg"></p>
+            </div>
+        </div>
+
+        <!-- ================= COINFLIP GAME ================= -->
+        <div class="game-panel card" id="panel-coinflip">
+            <div class="game-stage">
+                <div class="coin-3d" id="coinFlip3d">
+                    <div class="coin-face heads">H</div>
+                    <div class="coin-face tails">T</div>
+                </div>
+            </div>
+            <div class="game-controls">
+                <div class="field">
+                    <label>Call it</label>
+                    <div class="choice-row">
+                        <button class="choice-btn active" data-call="heads">Heads</button>
+                        <button class="choice-btn" data-call="tails">Tails</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="coinflipBet">Bet amount (min 10)</label>
+                    <input type="number" id="coinflipBet" min="10" placeholder="Enter coins to bet">
+                </div>
+                <button class="btn btn-primary play-btn" id="coinflipPlayBtn" style="width:100%;">Flip 🔥</button>
+                <p class="game-result" id="coinflipResultMsg"></p>
+            </div>
+        </div>
+
+        <!-- ================= DICE GAME ================= -->
+        <div class="game-panel card" id="panel-dice">
+            <div class="game-stage">
+                <div class="dice-3d" id="diceCube">
+                    <span id="diceResultNum">?</span>
+                </div>
+            </div>
+            <div class="game-controls">
+                <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:14px;">Roll a natural 20 on a d20 to win.</p>
+                <div class="field">
+                    <label for="diceBet">Bet amount (min 10)</label>
+                    <input type="number" id="diceBet" min="10" placeholder="Enter coins to bet">
+                </div>
+                <button class="btn btn-primary play-btn" id="dicePlayBtn" style="width:100%;">Roll 🔥</button>
+                <p class="game-result" id="diceResultMsg"></p>
+            </div>
+        </div>
+
+        <!-- ================= SLOTS GAME ================= -->
+        <div class="game-panel card" id="panel-slots">
+            <div class="game-stage">
+                <div class="slot-machine">
+                    <div class="slot-reel" id="slotReel0"><div class="slot-strip" id="slotStrip0"></div></div>
+                    <div class="slot-reel" id="slotReel1"><div class="slot-strip" id="slotStrip1"></div></div>
+                    <div class="slot-reel" id="slotReel2"><div class="slot-strip" id="slotStrip2"></div></div>
+                    <div class="slot-payline"></div>
+                </div>
+            </div>
+            <div class="game-controls">
+                <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:14px;">Match all 3 reels to win.</p>
+                <div class="field">
+                    <label for="slotsBet">Bet amount (min 10)</label>
+                    <input type="number" id="slotsBet" min="10" placeholder="Enter coins to bet">
+                </div>
+                <button class="btn btn-primary play-btn" id="slotsPlayBtn" style="width:100%;">Spin 🔥</button>
+                <p class="game-result" id="slotsResultMsg"></p>
+            </div>
+        </div>
+
+        <!-- ================= ROULETTE GAME ================= -->
+        <div class="game-panel card" id="panel-roulette">
+            <div class="game-stage roulette-stage">
+                <div class="roulette-wheel-wrap">
+                    <div class="roulette-wheel" id="rouletteWheel"></div>
+                    <div class="roulette-ball" id="rouletteBall"></div>
+                    <div class="roulette-pointer"></div>
+                </div>
+                <div class="roulette-result-badge" id="rouletteResultBadge" style="display:none;"></div>
+            </div>
+            <div class="game-controls">
+                <div class="field">
+                    <label>Bet type</label>
+                    <div class="choice-row" id="rouletteTypeRow">
+                        <button class="choice-btn active" data-type="color">Color</button>
+                        <button class="choice-btn" data-type="parity">Odd/Even</button>
+                        <button class="choice-btn" data-type="number">Number</button>
+                    </div>
+                </div>
+                <div class="field" id="rouletteValueWrap">
+                    <label>Pick one</label>
+                    <div class="choice-row" id="rouletteValueRow">
+                        <button class="choice-btn active" data-value="red">🔴 Red</button>
+                        <button class="choice-btn" data-value="black">⚫ Black</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="rouletteBet">Bet amount (min 10)</label>
+                    <input type="number" id="rouletteBet" min="10" placeholder="Enter coins to bet">
+                </div>
+                <button class="btn btn-primary play-btn" id="roulettePlayBtn" style="width:100%;">Spin 🔥</button>
+                <p class="game-result" id="rouletteResultMsg"></p>
+            </div>
+        </div>
+
+        <!-- ================= PLANE CRASH (LIVE SHARED ROUND) ================= -->
+        <div class="game-panel card" id="panel-crash">
+            <div class="game-stage crash-stage">
+                <div class="plane-sky" id="planeSky">
+                    <div class="plane-cloud c1"></div>
+                    <div class="plane-cloud c2"></div>
+                    <div class="plane-cloud c3"></div>
+                    <div class="plane-trail" id="planeTrail"></div>
+                    <div class="plane-icon" id="planeIcon">✈️</div>
+                    <div class="plane-multiplier" id="planeMultiplier">1.00x</div>
+                    <div class="plane-phase-label" id="planePhaseLabel">Waiting for next round...</div>
+                    <div class="plane-countdown-bar"><div class="plane-countdown-fill" id="planeCountdownFill"></div></div>
+                </div>
+                <div class="plane-players" id="planePlayers"></div>
+            </div>
+            <div class="game-controls">
+                <div class="field">
+                    <label for="crashBet">Bet amount (min 10)</label>
+                    <input type="number" id="crashBet" min="10" placeholder="Enter coins to bet">
+                </div>
+                <div class="field">
+                    <label for="crashAutoCashout">Auto cash-out at (optional)</label>
+                    <input type="number" id="crashAutoCashout" min="1.1" step="0.1" placeholder="e.g. 2.0">
+                </div>
+                <button class="btn btn-primary play-btn" id="crashJoinBtn" style="width:100%;">Place Bet — Joins Next Round</button>
+                <button class="btn btn-secondary play-btn" id="crashCashoutBtn" style="width:100%;display:none;">Cash Out Now 💰</button>
+                <p class="game-result" id="crashResultMsg"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Win/Lose celebration overlay -->
+<div class="win-overlay" id="gameWinOverlay">
+    <div class="win-burst" id="gameWinBurst"></div>
+    <div class="win-message" id="gameWinMessage"></div>
+</div>
+
+<div id="footerMount"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/games.js"></script>
+</body>
+</html>

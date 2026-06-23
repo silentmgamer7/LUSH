@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/inner-pages.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">We're here to help</span>
+        <h1>Contact Us</h1>
+        <p class="page-hero-sub">Questions about an auction, a coin top-up, or anything else? Reach out below or jump straight into our Discord.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container narrow">
+        <div class="contact-grid">
+            <div class="card contact-card">
+                <h3>Send a message</h3>
+                <form id="contactForm">
+                    <div class="field">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Your email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="contactSubmit">Send Message</button>
+                    <p id="contactResult" class="contact-result"></p>
+                </form>
+            </div>
+
+            <div class="card contact-card contact-discord">
+                <h3>Fastest way to reach us</h3>
+                <p>For coin purchases, sales, or anything urgent, our Discord server is the quickest way to get help directly from staff.</p>
+                <a href="#" id="discordLink" target="_blank" rel="noopener" class="btn btn-secondary discord-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.32 5.36A19.8 19.8 0 0 0 15.4 3.9c-.21.38-.46.9-.63 1.3a18.3 18.3 0 0 0-5.54 0c-.17-.41-.42-.92-.64-1.3a19.8 19.8 0 0 0-4.92 1.46C1.5 9.36.8 13.24 1.15 17.06a19.9 19.9 0 0 0 5.99 3.03c.48-.66.91-1.36 1.28-2.1-.7-.27-1.37-.59-2-.97.17-.12.33-.25.49-.38a14.2 14.2 0 0 0 10.18 0c.16.13.32.26.49.38-.63.38-1.3.7-2 .97.37.74.8 1.44 1.28 2.1a19.85 19.85 0 0 0 5.99-3.03c.42-4.43-.72-8.27-3.53-11.7zM8.68 14.6c-.86 0-1.56-.8-1.56-1.78s.69-1.79 1.56-1.79 1.58.81 1.56 1.79c0 .98-.69 1.78-1.56 1.78zm6.64 0c-.86 0-1.56-.8-1.56-1.78s.69-1.79 1.56-1.79 1.58.81 1.56 1.79c0 .98-.68 1.78-1.56 1.78z"/></svg>
+                    Join our Discord
+                </a>
+                <ul class="contact-list">
+                    <li>🪙 Coin purchases &amp; sales</li>
+                    <li>⚖️ Auction or shop disputes</li>
+                    <li>🛠️ Account &amp; technical support</li>
+                    <li>🚩 Report a user or listing</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auction — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/auction-detail.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<section class="section" id="auctionDetailSection">
+    <div class="container">
+        <div class="empty-state" id="loadingState">Loading auction...</div>
+
+        <div class="detail-grid" id="detailGrid" style="display:none;">
+            <!-- IMAGE / VIDEO VISUAL SIDE -->
+            <div class="detail-visual">
+                <div class="media-tabs" id="mediaTabs" style="display:none;">
+                    <button class="media-tab active" data-media="photo">📷 Photo</button>
+                    <button class="media-tab" data-media="video">🎬 Video</button>
+                </div>
+                <div class="detail-image card" id="detailImage"></div>
+                <div class="ember-bar" style="margin-top:18px;">
+                    <div class="ember-bar-fill" id="emberFill" style="width:100%;"></div>
+                </div>
+                <div class="countdown-display" id="countdownDisplay">--:--:--</div>
+            </div>
+
+            <!-- INFO / BIDDING SIDE -->
+            <div class="detail-info">
+                <span class="badge badge-live" id="statusBadge">● Live Auction</span>
+                <h1 id="itemTitle" class="detail-title"></h1>
+                <p class="detail-seller" id="itemSeller"></p>
+                <p class="detail-desc" id="itemDesc"></p>
+
+                <div class="bid-panel card">
+                    <div class="bid-current">
+                        <span class="bid-label">Current Bid</span>
+                        <span class="bid-amount" id="currentBidAmount">🪙 0</span>
+                    </div>
+                    <div class="bid-winner" id="currentWinnerRow"></div>
+
+                    <div id="bidFormWrap">
+                        <div class="field">
+                            <label for="bidAmount">Your bid (coins)</label>
+                            <input type="number" id="bidAmount" min="1" placeholder="Enter amount">
+                        </div>
+                        <button class="btn btn-primary bid-submit-btn" id="placeBidBtn" style="width:100%;">Place Bid 🔥</button>
+                        <p class="bid-hint" id="bidHint"></p>
+                    </div>
+                </div>
+
+                <div class="bid-history card">
+                    <h3>Bid History</h3>
+                    <div id="bidHistoryList"><p class="empty-mini">No bids yet — be the first!</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Win celebration overlay (animated) -->
+<div class="win-overlay" id="winOverlay">
+    <div class="win-burst" id="winBurst"></div>
+    <div class="win-message" id="winMessage"></div>
+</div>
+
+<div id="footerMount"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/auction-helpers.js"></script>
+<script src="/js/auction-detail.js"></script>
+</body>
+</html>

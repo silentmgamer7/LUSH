@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/panel.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<div class="panel-shell">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="panel-sidebar">
+        <div class="panel-brand">🛠️ Admin Panel</div>
+        <nav class="panel-nav">
+            <button class="panel-nav-item active" data-section="overview">📊 Overview</button>
+            <button class="panel-nav-item" data-section="users">👥 Users</button>
+            <button class="panel-nav-item" data-section="leaderboard">🏆 Leaderboard</button>
+            <button class="panel-nav-item" data-section="auctions">🔨 Auctions</button>
+            <button class="panel-nav-item" data-section="coinRequests">🪙 Coin Tickets</button>
+            <button class="panel-nav-item" data-section="reports">🚩 Staff Reports</button>
+            <button class="panel-nav-item" data-section="news">📰 News</button>
+        </nav>
+    </aside>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="panel-main">
+
+        <!-- ---------------- OVERVIEW ---------------- -->
+        <section class="panel-section active" id="section-overview">
+            <h1 class="panel-title">Overview</h1>
+            <div class="stat-grid" id="statGrid"></div>
+        </section>
+
+        <!-- ---------------- USERS ---------------- -->
+        <section class="panel-section" id="section-users">
+            <h1 class="panel-title">Users</h1>
+            <input type="text" id="userSearch" placeholder="Search by username..." class="panel-search">
+            <div class="table-wrap">
+                <table class="panel-table" id="usersTable">
+                    <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Coins</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ---------------- LEADERBOARD (admin only) ---------------- -->
+        <section class="panel-section" id="section-leaderboard">
+            <h1 class="panel-title">Coin Leaderboard <span class="badge badge-gold">Admin Only</span></h1>
+            <div class="table-wrap">
+                <table class="panel-table" id="leaderboardTable">
+                    <thead><tr><th>#</th><th>Username</th><th>Role</th><th>Coins</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ---------------- AUCTIONS ---------------- -->
+        <section class="panel-section" id="section-auctions">
+            <h1 class="panel-title">All Auctions</h1>
+            <div class="table-wrap">
+                <table class="panel-table" id="auctionsTable">
+                    <thead><tr><th>Title</th><th>Seller</th><th>Current Bid</th><th>Status</th><th>Ends</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ---------------- COIN REQUESTS ---------------- -->
+        <section class="panel-section" id="section-coinRequests">
+            <h1 class="panel-title">Coin Tickets</h1>
+            <p class="panel-sub">Users who clicked Buy/Sell Coin. Verify their Discord ticket, then adjust their balance from the Users tab.</p>
+            <div class="table-wrap">
+                <table class="panel-table" id="coinRequestsTable">
+                    <thead><tr><th>User</th><th>Type</th><th>Status</th><th>Requested</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ---------------- REPORTS ---------------- -->
+        <section class="panel-section" id="section-reports">
+            <h1 class="panel-title">Staff Reports</h1>
+            <div class="table-wrap">
+                <table class="panel-table" id="reportsTable">
+                    <thead><tr><th>Staff Member</th><th>Subject</th><th>Details</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ---------------- NEWS ---------------- -->
+        <section class="panel-section" id="section-news">
+            <h1 class="panel-title">News Posts</h1>
+            <form id="newsForm" class="panel-form card">
+                <div class="field"><label for="newsTitle">Title</label><input type="text" id="newsTitle" required></div>
+                <div class="field"><label for="newsBody">Body</label><textarea id="newsBody" rows="3" required></textarea></div>
+                <button type="submit" class="btn btn-primary">Publish</button>
+            </form>
+            <div id="newsManageList" class="panel-list"></div>
+        </section>
+    </main>
+</div>
+
+<!-- Coin adjustment modal -->
+<div class="qr-modal-overlay" id="coinAdjustModal">
+    <div class="qr-modal">
+        <h3>Adjust Coins — <span id="adjustUsername"></span></h3>
+        <div class="field">
+            <label for="adjustAmount">Amount (negative to deduct)</label>
+            <input type="number" id="adjustAmount" placeholder="e.g. 500 or -200">
+        </div>
+        <div class="field">
+            <label for="adjustNote">Note</label>
+            <input type="text" id="adjustNote" placeholder="e.g. Discord ticket #4821">
+        </div>
+        <button class="btn btn-primary" id="confirmAdjustBtn" style="width:100%;">Confirm</button>
+        <button class="btn btn-ghost" id="closeAdjustModal" style="width:100%;margin-top:8px;">Cancel</button>
+    </div>
+</div>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/panel-common.js"></script>
+<script src="/js/admin-panel.js"></script>
+</body>
+</html>

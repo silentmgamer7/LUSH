@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>List an Item — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/inner-pages.css">
+<link rel="stylesheet" href="/css/forms.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Sell instantly</span>
+        <h1>List an Item</h1>
+        <p class="page-hero-sub">Set a fixed price — any buyer can purchase it instantly with coins.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container narrow">
+        <form id="sellForm" class="card form-card">
+            <div class="field">
+                <label for="title">Item title</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Limited edition art print" required maxlength="80">
+            </div>
+            <div class="field">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Describe the item's condition and details." required maxlength="2000"></textarea>
+            </div>
+            <div class="field">
+                <label for="image_url">Image URL (optional)</label>
+                <input type="url" id="image_url" name="image_url" placeholder="https://example.com/photo.jpg">
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="price">Price (coins)</label>
+                    <input type="number" id="price" name="price" min="1" placeholder="100" required>
+                </div>
+                <div class="field">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="general">General</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="collectibles">Collectibles</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="art">Art</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div id="formError" class="form-error" style="display:none;"></div>
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;padding:14px;">List Item</button>
+            <p class="form-note">A 3% platform fee is taken when the item sells.</p>
+        </form>
+    </div>
+</section>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/shop-sell.js"></script>
+</body>
+</html>

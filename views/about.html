@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  // Apply saved theme IMMEDIATELY (before CSS paints) to avoid a
+  // flash of the wrong theme on load. common.js re-confirms this
+  // on DOMContentLoaded but this inline version runs first.
+  (function() {
+    try {
+      var saved = localStorage.getItem('lush_theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — LUSH</title>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/inner-pages.css">
+</head>
+<body>
+
+<div id="navbarMount"></div>
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Our story</span>
+        <h1>About LUSH</h1>
+        <p class="page-hero-sub">A community marketplace built for people who love the thrill of the bid as much as the find itself.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container narrow">
+        <div class="prose">
+            <h2>What we do</h2>
+            <p>LUSH is a place to buy, sell, and bid using LUSH Coins — our platform's virtual currency. List something in our timed auctions and let the community drive the price, or post it straight to the Shop for a fixed price sale. Either way, you stay in control of what you sell and what you pay.</p>
+
+            <h2>How auctions work</h2>
+            <p>Every auction runs on a countdown. The highest bid when the clock hits zero wins the item. Coins are held the moment you bid, so if you're outbid, you're refunded automatically and instantly — no waiting around. When an auction ends, the seller receives the winning bid amount minus a 3% platform fee, and the winner gets notified right away.</p>
+
+            <h2>How coins work</h2>
+            <p>Every new account starts at 0 coins. To play, bid, or buy, you'll top up through our Coins page, which walks you through a quick, secure, human-verified process over our Discord server. The same applies in reverse if you ever want to cash coins back out.</p>
+
+            <h2>Fair odds, clearly stated</h2>
+            <p>Our coin games openly run on a 5% win chance with a 19x payout on a win. We'd rather tell you the odds up front than hide them — play because it's fun, not because the math is in your favor.</p>
+
+            <h2>Our team</h2>
+            <p>LUSH is kept running by a small team of admins, managers, and support staff who moderate listings, resolve disputes, and help with anything you run into. You can reach any of us through our Discord server, linked in the footer of every page.</p>
+        </div>
+    </div>
+</section>
+
+<div id="footerMount"></div>
+
+<script src="/js/common.js"></script>
+</body>
+</html>
